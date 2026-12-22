@@ -89,6 +89,72 @@ Legendary review & approval
 Website / social / campaign
 ```
 
+## Repository layout
+
+Three application roots plus operator tooling. Runtime SSOT for bindings, deploy, and agent rules: [`AGENTSAM.md`](AGENTSAM.md).
+
+```text
+Legendary-OS/
+├── AGENTSAM.md                 # agent / operator rulebook (bindings, deploy, D1)
+├── README.md
+├── package.json
+├── pnpm-workspace.yaml         # frontend · backend · services/*
+├── wrangler.jsonc              # Cloudflare Worker SSOT
+│
+├── bin/
+│   └── los.mjs                 # operator CLI (`pnpm los help`)
+│
+├── scripts/
+│   ├── lib/repo-root.mjs
+│   ├── check.mjs               # `pnpm check`
+│   ├── deploy.mjs              # `pnpm deploy`
+│   ├── db-migrate.mjs          # `pnpm db:migrate`
+│   └── sync-auth-portal.mjs    # app auth HTML → frontend/dist
+│
+├── migrations/                 # D1 legendary-os-cms (wrangler migrations_dir)
+│   ├── 0001_identity_core.sql
+│   ├── 0002_cms_core.sql
+│   ├── 0003_media_core.sql
+│   └── 0004_agentsam_project_context.sql
+│
+├── app/                        # auth portal (not the Vite SPA)
+│   └── frontend/
+│       ├── auth/               # login · signup · reset HTML
+│       ├── dashboard/
+│       └── shared/
+│
+├── backend/                    # Cloudflare Worker (@legendary-os/backend)
+│   └── src/
+│       ├── index.ts            # worker entry
+│       ├── env.ts
+│       ├── cms-api.ts
+│       ├── public-cms-api.ts
+│       ├── auth/               # session CMS gate · bridge key
+│       ├── identity/           # IAM OAuth · session cookie
+│       ├── agentsam/           # AGENTSAM_WAI harness (stub)
+│       ├── cms/                # domain · D1 adapter · publish
+│       └── media/              # assets · R2 · delivery routes
+│
+├── frontend/                   # Vite + React → ASSETS binding
+│   └── src/
+│       ├── main.tsx            # client router
+│       ├── shell/              # AppShell dashboard chrome
+│       ├── auth/               # session user hooks
+│       ├── cms/                # CMS workspace (production editor)
+│       ├── media/              # media library UI
+│       └── site/               # public site renderer
+│
+├── services/                   # future service packages (README stubs today)
+│   ├── agent/
+│   ├── integrations/
+│   └── media/
+│
+├── docs/                       # architecture · identity · migrations audit
+└── content-source/             # scrape corpus + R2 upload scripts (not runtime)
+```
+
+**Quick commands:** `pnpm dev` · `pnpm check` · `pnpm deploy` · `pnpm los db migrate`
+
 ## Definition of success
 
 Legendary OS succeeds when:
